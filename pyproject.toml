@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "gsheet-to-postgres"
+version = "0.1.0"
+description = "ETL pipeline dari Google Sheets ke PostgreSQL menggunakan Apache Airflow"
+authors = ["Vety Bhakti Lestari <vetylestari3@gmail.com>"]
+readme = "README.md"
+packages = [{include = "plugins"}]
+
+
+[tool.poetry.dependencies]
+python = "^3.11"
+apache-airflow = {version = "2.9.1", extras = ["postgres"]}
+google-auth = "^2.29.0"
+google-api-python-client = "^2.128.0"
+pandas = "^2.2.0"
+psycopg2-binary = "^2.9.9"
+python-dotenv = "^1.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-mock = "^3.14.0"
+black = "^24.4.0"
+ruff = "^0.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry-core.masonry.api"
